@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix My Campus | Campus Care Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<section id="entry" class="entry">
+  <header class="entry-nav"><a class="brand" href="#"><span class="brand-icon">F</span><span>FIX MY <b>CAMPUS</b><small>Campus care, made simple.</small></span></a><span class="nav-tag">CAMPUS COMMUNITY PORTAL</span></header>
+  <div class="entry-content"><div class="welcome-card"><span class="eyebrow">A BETTER CAMPUS STARTS HERE</span><h1>Your campus.<br><em>Your voice.</em><br>Our responsibility.</h1><p>Sign in to report campus issues, follow their progress and help make your campus a better place for everyone.</p><div class="role-area"><span class="role-label">SIGN IN TO YOUR PORTAL</span><div class="role-buttons"><button onclick="openLogin('Student')"><span>♙</span> Student Login</button><button onclick="openLogin('Staff')"><span>▣</span> Department Staff</button><button onclick="openLogin('Supervisor')"><span>⌂</span> Supervisor Login</button></div></div></div></div>
+  <footer class="entry-footer"><span>FIX MY CAMPUS</span><span>REPORT • TRACK • RESOLVE</span><span>Making everyday campus life better.</span></footer>
+</section>
+<section id="portal" class="portal hidden">
+  <aside class="sidebar" id="sidebar"><a class="brand side-brand" href="#"><span class="brand-icon">F</span><span>FIX MY <b>CAMPUS</b><small>Campus care portal</small></span></a><div class="user-mini"><div class="avatar" id="sideAvatar">S</div><div><b id="sideName">Student</b><small id="sideRole">Student Portal</small></div></div><div class="menu-label">WORKSPACE</div><nav id="sideMenu"></nav><div class="side-bottom"><div class="help-card"><b>Need assistance?</b><small>Contact your campus support team.</small></div><button class="logout" onclick="logout()">↪ &nbsp; Log out</button></div></aside>
+  <main class="main-area"><header class="topbar"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><div><div class="crumb">FIX MY CAMPUS <span>/</span> <b id="pageCrumb">Dashboard</b></div><h2 id="pageTitle">Dashboard</h2></div><div class="top-actions"><button class="icon-btn" onclick="navigate('notifications')" aria-label="Notifications">♧<i id="notificationDot"></i></button><div class="top-user"><div class="avatar small" id="topAvatar">S</div><span id="topName">Student</span></div></div></header><div id="view" class="view"></div></main>
+</section>
+<div class="modal-backdrop hidden" id="loginModal"><div class="modal"><button class="modal-close" onclick="closeModal('loginModal')">×</button><span class="eyebrow">WELCOME BACK</span><h2>Sign in to continue</h2><p class="muted">This is a frontend demo. Use any name and email to explore the selected portal.</p><form id="loginForm"><label>Your name</label><input id="loginName" required placeholder="Enter your name"><label>Email address</label><input id="loginEmail" type="email" required placeholder="you@college.edu"><label>Portal</label><input id="loginRoleDisplay" type="text" readonly aria-readonly="true"><select id="loginRole" class="hidden"><option>Student</option><option>Staff</option><option>Supervisor</option></select><button class="btn primary full">Open Dashboard →</button></form></div></div>
+<div class="modal-backdrop hidden" id="trackModal"><div class="modal"><button class="modal-close" onclick="closeModal('trackModal')">×</button><span class="eyebrow">COMPLAINT TRACKING</span><h2>Find your complaint</h2><p class="muted">Enter the complaint ID you received after submitting a report.</p><div class="track-search"><input id="publicTrackId" placeholder="e.g. FMC-1004"><button class="btn primary" onclick="publicTrack()">Track</button></div><div id="publicTrackResult"></div></div></div>
+<script src="app.js"></script>
+</body></html>
